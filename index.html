@@ -8,21 +8,18 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <header class="app-header">
-      <div class="header-content">
-        <a class="brand" href="/" aria-label="Our Task Board home">
-          <span class="brand-mark" aria-hidden="true">✓</span>
-          <span>Our Task Board</span>
-        </a>
+    <header>
+      <h1>Our Task Board</h1>
 
-        <button
-          class="add-task-button"
-          type="button"
-          aria-label="Add a new task"
-        >
-          <span aria-hidden="true">+</span>
-          <span>Add task</span>
-        </button>
+      <div>
+        <label for="priority-filter">Priority</label>
+
+        <select id="priority-filter" name="priority-filter">
+          <option value="all">All</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
       </div>
     </header>
 

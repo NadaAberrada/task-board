@@ -78,6 +78,7 @@ bash start.sh
 It starts the server and opens <http://localhost:8000>. Press Control+C to stop it (Control, not Cmd).
 
 This does the same thing by hand: `php -S localhost:8000`
+/\*
 
 ## Create the database (day 4)
 
@@ -96,13 +97,13 @@ To open `tasks.db`, install DB Browser for SQLite with `brew install --cask db-b
 
 ## Files
 
-| File | Day |
-|---|---|
-| `index.html` | 1 |
-| `style.css` | 2 |
-| `app.js` | 3 and 5 |
-| `schema.sql` (ready), `api.php` | 4 |
-| `start.sh` (ready) | every day |
+| File                            | Day       |
+| ------------------------------- | --------- |
+| `index.html`                    | 1         |
+| `style.css`                     | 2         |
+| `app.js`                        | 3 and 5   |
+| `schema.sql` (ready), `api.php` | 4         |
+| `start.sh` (ready)              | every day |
 
 On day 5, replace this README with your own.
 
