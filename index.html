@@ -24,66 +24,58 @@
     </header>
 
     <main class="board">
-      <h1>My tasks</h1>
+      <form id="task-form">
+        <h2>New task</h2>
 
-      <section class="board-columns" aria-label="Task board">
-        <section class="task-column" aria-labelledby="todo-heading">
-          <header class="column-header">
-            <h2 id="todo-heading">To do</h2>
-            <span class="task-count" aria-label="1 task">1</span>
-          </header>
+        <div>
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" required />
+        </div>
 
-          <article class="task-card">
-            <div class="task-card-top">
-              <span class="priority priority-high">High priority</span>
-            </div>
-            <h3>Update the home page banner</h3>
-            <p>Use the new photo and the winter text.</p>
-            <footer class="task-meta">
-              <time datetime="2026-12-31">Due 31 Dec</time>
-            </footer>
-          </article>
+        <div>
+          <label for="details">Details</label>
+          <textarea id="details" name="details" rows="4"></textarea>
+        </div>
 
-          <button class="column-add-button" type="button">+ Add task</button>
+        <div>
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="due-date">Due date</label>
+          <input type="date" id="due-date" name="due_date" />
+        </div>
+
+        <button type="submit">Add task</button>
+      </form>
+      <!--column-->
+      <div id="task-board">
+        <!-- To do column -->
+        <section class="column">
+          <h2>To do <span id="todo-count">0</span></h2>
+
+          <ul id="todo-list"></ul>
         </section>
 
-        <section class="task-column" aria-labelledby="doing-heading">
-          <header class="column-header">
-            <h2 id="doing-heading">Doing</h2>
-            <span class="task-count" aria-label="1 task">1</span>
-          </header>
+        <!-- Doing column -->
+        <section class="column">
+          <h2>Doing <span id="doing-count">0</span></h2>
 
-          <article class="task-card">
-            <div class="task-card-top">
-              <span class="priority priority-medium">Medium priority</span>
-            </div>
-            <h3>Test the contact form on a phone</h3>
-            <p>Check all fields and the confirmation message.</p>
-            <footer class="task-meta">
-              <time datetime="2026-12-30">Due 30 Dec</time>
-            </footer>
-          </article>
-
-          <button class="column-add-button" type="button">+ Add task</button>
+          <ul id="doing-list"></ul>
         </section>
 
-        <section class="task-column" aria-labelledby="done-heading">
-          <header class="column-header">
-            <h2 id="done-heading">Done</h2>
-            <span class="task-count" aria-label="1 task">1</span>
-          </header>
+        <!-- Done column -->
+        <section class="column">
+          <h2>Done <span id="done-count">0</span></h2>
 
-          <article class="task-card task-card-complete">
-            <div class="task-card-top">
-              <span class="priority priority-low">Low priority</span>
-            </div>
-            <h3>Back up the website files</h3>
-            <p>Keep one copy on the external disk.</p>
-          </article>
-
-          <button class="column-add-button" type="button">+ Add task</button>
+          <ul id="done-list"></ul>
         </section>
-      </section>
+      </div>
     </main>
 
     <dialog class="task-dialog" aria-labelledby="task-dialog-title">
@@ -95,9 +87,7 @@
             type="submit"
             value="c   ancel"
             aria-label="Close"
-          >
-            ×
-          </button>
+          ></button>
         </header>
 
         <label for="task-title">Task title</label>
