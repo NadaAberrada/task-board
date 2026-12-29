@@ -1,1 +1,146 @@
-<!-- Day 1: write the page here. Only HTML, no style yet. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Task Board</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <a class="brand" href="/" aria-label="Our Task Board home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>Our Task Board</span>
+        </a>
+
+        <button
+          class="add-task-button"
+          type="button"
+          aria-label="Add a new task"
+        >
+          <span aria-hidden="true">+</span>
+          <span>Add task</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="board">
+      <h1>My tasks</h1>
+
+      <section class="board-columns" aria-label="Task board">
+        <section class="task-column" aria-labelledby="todo-heading">
+          <header class="column-header">
+            <h2 id="todo-heading">To do</h2>
+            <span class="task-count" aria-label="1 task">1</span>
+          </header>
+
+          <article class="task-card">
+            <div class="task-card-top">
+              <span class="priority priority-high">High priority</span>
+            </div>
+            <h3>Update the home page banner</h3>
+            <p>Use the new photo and the winter text.</p>
+            <footer class="task-meta">
+              <time datetime="2026-12-31">Due 31 Dec</time>
+            </footer>
+          </article>
+
+          <button class="column-add-button" type="button">+ Add task</button>
+        </section>
+
+        <section class="task-column" aria-labelledby="doing-heading">
+          <header class="column-header">
+            <h2 id="doing-heading">Doing</h2>
+            <span class="task-count" aria-label="1 task">1</span>
+          </header>
+
+          <article class="task-card">
+            <div class="task-card-top">
+              <span class="priority priority-medium">Medium priority</span>
+            </div>
+            <h3>Test the contact form on a phone</h3>
+            <p>Check all fields and the confirmation message.</p>
+            <footer class="task-meta">
+              <time datetime="2026-12-30">Due 30 Dec</time>
+            </footer>
+          </article>
+
+          <button class="column-add-button" type="button">+ Add task</button>
+        </section>
+
+        <section class="task-column" aria-labelledby="done-heading">
+          <header class="column-header">
+            <h2 id="done-heading">Done</h2>
+            <span class="task-count" aria-label="1 task">1</span>
+          </header>
+
+          <article class="task-card task-card-complete">
+            <div class="task-card-top">
+              <span class="priority priority-low">Low priority</span>
+            </div>
+            <h3>Back up the website files</h3>
+            <p>Keep one copy on the external disk.</p>
+          </article>
+
+          <button class="column-add-button" type="button">+ Add task</button>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="task-dialog" aria-labelledby="task-dialog-title">
+      <form method="dialog" class="task-form">
+        <header class="dialog-header">
+          <h2 id="task-dialog-title">Add a task</h2>
+          <button
+            class="close-button"
+            type="submit"
+            value="c   ancel"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </header>
+
+        <label for="task-title">Task title</label>
+        <input id="task-title" name="title" type="text" required />
+
+        <label for="task-details">Details</label>
+        <textarea id="task-details" name="details" rows="4"></textarea>
+
+        <div class="form-row">
+          <div>
+            <label for="task-status">Status</label>
+            <select id="task-status" name="status">
+              <option value="todo">To do</option>
+              <option value="doing">Doing</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="task-due-date">Due date</label>
+        <input id="task-due-date" name="due_date" type="date" />
+
+        <footer class="dialog-actions">
+          <button class="cancel-button" type="submit" value="cancel">
+            Cancel
+          </button>
+          <button class="save-button" type="submit" value="save">
+            Save task
+          </button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>
